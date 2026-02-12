@@ -1,0 +1,559 @@
+{
+  "new_positions": 353,
+  "overlap": 344,
+  "disagreements": {
+    "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R": {
+      "book_move": "f1e2",
+      "scraped_move": "c1e3",
+      "scraped_san": "Be3",
+      "games": 2701,
+      "path": "Scotch exd4 Nxd4 Bc5"
+    },
+    "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 4544,
+      "path": "Italian Bc5 c3 Nf6 d3 d6"
+    },
+    "r1bqk2r/pppp1ppp/2n2n2/1Bb1p3/4P3/2PP1N2/PP3PPP/RNBQK2R": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 3536,
+      "path": "Ruy Lopez Nf6 d3 Bc5 c3"
+    },
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R": {
+      "book_move": "d2d4",
+      "scraped_move": "d2d3",
+      "scraped_san": "d3",
+      "games": 10207,
+      "path": "Italian Bc5 c3 Nf6"
+    },
+    "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 82405,
+      "path": "Ruy Lopez a6 Ba4 Nf6"
+    },
+    "r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R": {
+      "book_move": "f1d3",
+      "scraped_move": "d1c2",
+      "scraped_san": "Qc2",
+      "games": 20856,
+      "path": "Semi-Slav e3 Nbd7"
+    },
+    "r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R": {
+      "book_move": "f8d6",
+      "scraped_move": "d5c4",
+      "scraped_san": "dxc4",
+      "games": 9709,
+      "path": "Semi-Slav e3 Nbd7 Bd3"
+    },
+    "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 18391,
+      "path": "Ruy Lopez Nf6"
+    },
+    "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 8319,
+      "path": "Ruy Lopez a6 Bxc6 dxc6"
+    },
+    "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 10479,
+      "path": "1.e4 c5 Nf3 Nc6 Bb5 g6"
+    },
+    "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/8/PPP2PPP/RNBQKB1R": {
+      "book_move": "b1c3",
+      "scraped_move": "c2c4",
+      "scraped_san": "c4",
+      "games": 7801,
+      "path": "1.e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6"
+    },
+    "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N2N2/PP1PPPPP/R1BQKB1R": {
+      "book_move": "g8f6",
+      "scraped_move": "g7g6",
+      "scraped_san": "g6",
+      "games": 3381,
+      "path": "Nf3 c5 c4 Nc6 Nc3"
+    },
+    "r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R": {
+      "book_move": "g7g6",
+      "scraped_move": "g8f6",
+      "scraped_san": "Nf6",
+      "games": 45287,
+      "path": "1.e4 c5 Nf3 Nc6 d4 cxd4 Nxd4"
+    },
+    "rn1qkbnr/pp2pppp/2p5/3p4/6b1/5NP1/PPPPPPBP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 2890,
+      "path": "1.Nf3 d5 g3 c6 Bg2 Bg4"
+    },
+    "rn2kbnr/pp1qpppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 4585,
+      "path": "1.e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7"
+    },
+    "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR": {
+      "book_move": "f2f4",
+      "scraped_move": "c1e3",
+      "scraped_san": "Be3",
+      "games": 8093,
+      "path": "Pirc d4 g6 Nc3 Bg7"
+    },
+    "rnbqk2r/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 6674,
+      "path": "Najdorf Be2 e5 Nb3 Be7"
+    },
+    "rnbqk2r/ppp1bppp/4pn2/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 10906,
+      "path": "QGD Nc3 Nf6 Nf3 Be7 Bf4"
+    },
+    "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 17738,
+      "path": "Catalan d5 Bg2 Be7 Nf3"
+    },
+    "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 42093,
+      "path": "KID Nc3 Bg7 e4 d6 Nf3"
+    },
+    "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 13981,
+      "path": "KID Nc3 Bg7 e4 d6 f3"
+    },
+    "rnbqk2r/ppp1ppbp/5np1/3p4/2PP1B2/2N1P3/PP3PPP/R2QKBNR": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 1292,
+      "path": "Grunfeld Bf4 Bg7 e3"
+    },
+    "rnbqk2r/ppp1ppbp/5np1/8/2QP4/2N2N2/PP2PPPP/R1B1KB1R": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 5027,
+      "path": "Grunfeld Nf3 Bg7 Qb3 dxc4 Qxc4"
+    },
+    "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R": {
+      "book_move": "c4d5",
+      "scraped_move": "c1g5",
+      "scraped_san": "Bg5",
+      "games": 6751,
+      "path": "QGD Nc3 Nf6 Nf3 Bb4"
+    },
+    "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N5/PPQ1PPPP/R1B1KBNR": {
+      "book_move": "a2a3",
+      "scraped_move": "c4d5",
+      "scraped_san": "cxd5",
+      "games": 3215,
+      "path": "Nimzo-Indian Qc2 d5"
+    },
+    "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/P1N2P2/1P2P1PP/R1BQKBNR": {
+      "book_move": "b4e7",
+      "scraped_move": "b4c3",
+      "scraped_san": "Bxc3+",
+      "games": 3165,
+      "path": "Nimzo-Indian f3 d5 a3"
+    },
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 22646,
+      "path": "Nimzo-Indian e3"
+    },
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR": {
+      "book_move": "d1c2",
+      "scraped_move": "e2e3",
+      "scraped_san": "e3",
+      "games": 36172,
+      "path": "Nimzo-Indian"
+    },
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PPQ1PPPP/R1B1KBNR": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 15956,
+      "path": "Nimzo-Indian Qc2"
+    },
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/5N2/PP1BPPPP/RN1QKB1R": {
+      "book_move": "b4d2",
+      "scraped_move": "d8e7",
+      "scraped_san": "Qe7",
+      "games": 6116,
+      "path": "1.d4 Nf6 c4 e6 Nf3 Bb4+ Bd2"
+    },
+    "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R": {
+      "book_move": "e8g8",
+      "scraped_move": "e8h8",
+      "scraped_san": "O-O",
+      "games": 15685,
+      "path": "KID Nc3 Bg7 Nf3"
+    },
+    "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R": {
+      "book_move": "f8e7",
+      "scraped_move": "c8e6",
+      "scraped_san": "Be6",
+      "games": 22117,
+      "path": "Najdorf Be3 e5 Nb3"
+    },
+    "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R": {
+      "book_move": "f8e7",
+      "scraped_move": "d8b6",
+      "scraped_san": "Qb6",
+      "games": 7722,
+      "path": "Najdorf Bg5 e6 f4"
+    },
+    "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R": {
+      "book_move": "c8b7",
+      "scraped_move": "c8a6",
+      "scraped_san": "Ba6",
+      "games": 21671,
+      "path": "1.d4 Nf6 c4 e6 Nf3 b6 g3"
+    },
+    "rnbqkb1r/pp1ppppp/5n2/2pP4/2P5/8/PP2PPPP/RNBQKBNR": {
+      "book_move": "e7e6",
+      "scraped_move": "b7b5",
+      "scraped_san": "b5",
+      "games": 16663,
+      "path": "Benoni d5"
+    },
+    "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R": {
+      "book_move": "d5c4",
+      "scraped_move": "e7e6",
+      "scraped_san": "e6",
+      "games": 32490,
+      "path": "Slav Nf3 Nf6 Nc3"
+    },
+    "rnbqkb1r/pp2pppp/2p2n2/3p4/8/5NP1/PPPPPPBP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 8465,
+      "path": "1.Nf3 d5 g3 Nf6 Bg2 c6"
+    },
+    "rnbqkb1r/pp2pppp/5n2/2pp4/8/5NP1/PPPPPPBP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 3529,
+      "path": "1.Nf3 d5 g3 Nf6 Bg2 c5"
+    },
+    "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R": {
+      "book_move": "e2e3",
+      "scraped_move": "c1g5",
+      "scraped_san": "Bg5",
+      "games": 26052,
+      "path": "Semi-Slav"
+    },
+    "rnbqkb1r/ppp1pppp/3p1n2/8/2PP4/2N5/PP2PPPP/R1BQKBNR": {
+      "book_move": "g7g6",
+      "scraped_move": "b8d7",
+      "scraped_san": "Nbd7",
+      "games": 3436,
+      "path": "1.d4 Nf6 c4 d6 Nc3"
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR": {
+      "book_move": "f8e7",
+      "scraped_move": "d5e4",
+      "scraped_san": "dxe4",
+      "games": 6462,
+      "path": "1.e4 e6 d4 d5 Nc3 Nf6 Bg5"
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R": {
+      "book_move": "g2g3",
+      "scraped_move": "b1c3",
+      "scraped_san": "Nc3",
+      "games": 65350,
+      "path": "QGD Nf3 Nf6"
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R": {
+      "book_move": "f8e7",
+      "scraped_move": "f8b4",
+      "scraped_san": "Bb4+",
+      "games": 14406,
+      "path": "Catalan d5 Nf3"
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR": {
+      "book_move": "c1g5",
+      "scraped_move": "e4e5",
+      "scraped_san": "e5",
+      "games": 16347,
+      "path": "1.e4 e6 d4 d5 Nc3 Nf6"
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/8/5NP1/PPPPPPBP/RNBQK2R": {
+      "book_move": "e1g1",
+      "scraped_move": "e1h1",
+      "scraped_san": "O-O",
+      "games": 6732,
+      "path": "1.Nf3 d5 g3 Nf6 Bg2 e6"
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/8/2pP4/5NP1/PP2PPBP/RNBQK2R": {
+      "book_move": "f8e7",
+      "scraped_move": "a7a6",
+      "scraped_san": "a6",
+      "games": 4928,
+      "path": "Catalan d5 Nf3 dxc4 Bg2"
+    },
+    "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR": {
+      "book_move": "f8e7",
+      "scraped_move": "c7c6",
+      "scraped_san": "c6",
+      "games": 8079,
+      "path": "QGD Nc3 Nf6 cxd5 exd5 Bg5"
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N2N2/PP1PPPPP/R1BQKB1R": {
+      "book_move": "b7b6",
+      "scraped_move": "d7d5",
+      "scraped_san": "d5",
+      "games": 7254,
+      "path": "1.c4 Nf6 Nc3 e6 Nf3"
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR": {
+      "book_move": "g1f3",
+      "scraped_move": "e2e4",
+      "scraped_san": "e4",
+      "games": 3546,
+      "path": "1.c4 Nf6 Nc3 e6"
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R": {
+      "book_move": "b7b6",
+      "scraped_move": "d7d5",
+      "scraped_san": "d5",
+      "games": 58118,
+      "path": "1.d4 Nf6 c4 e6 Nf3"
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR": {
+      "book_move": "g2g3",
+      "scraped_move": "g1f3",
+      "scraped_san": "Nf3",
+      "games": 121945,
+      "path": "1.d4 Nf6 c4 e6"
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/3P4/4PN2/PPP2PPP/RNBQKB1R": {
+      "book_move": "c7c5",
+      "scraped_move": "b7b6",
+      "scraped_san": "b6",
+      "games": 4170,
+      "path": "1.d4 Nf6 Nf3 e6 e3"
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/3P4/5N2/PPP1PPPP/RNBQKB1R": {
+      "book_move": "c1g5",
+      "scraped_move": "c2c4",
+      "scraped_san": "c4",
+      "games": 25130,
+      "path": "1.d4 Nf6 Nf3 e6"
+    },
+    "rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/3P4/PPP2PPP/RNBQK1NR": {
+      "book_move": "b8c6",
+      "scraped_move": "c7c6",
+      "scraped_san": "c6",
+      "games": 2820,
+      "path": "1.e4 e5 Bc4 Nf6 d3"
+    },
+    "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR": {
+      "book_move": "f1c4",
+      "scraped_move": "g2g3",
+      "scraped_san": "g3",
+      "games": 2302,
+      "path": "1.e4 e5 Nc3 Nf6"
+    },
+    "rnbqkb1r/pppppp1p/5np1/8/3P1B2/8/PPP1PPPP/RN1QKBNR": {
+      "book_move": "e2e3",
+      "scraped_move": "b1c3",
+      "scraped_san": "Nc3",
+      "games": 1227,
+      "path": "1.d4 Nf6 Bf4 g6"
+    },
+    "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR": {
+      "book_move": "d7d5",
+      "scraped_move": "f6e4",
+      "scraped_san": "Ne4",
+      "games": 6809,
+      "path": "1.d4 Nf6 Bg5"
+    },
+    "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR": {
+      "book_move": "e7e5",
+      "scraped_move": "g7g6",
+      "scraped_san": "g6",
+      "games": 9374,
+      "path": "1.c4 Nf6 Nc3"
+    },
+    "rnbqkb1r/pppppppp/5n2/8/2P5/5N2/PP1PPPPP/RNBQKB1R": {
+      "book_move": "g7g6",
+      "scraped_move": "e7e6",
+      "scraped_san": "e6",
+      "games": 32088,
+      "path": "1.c4 Nf6 Nf3"
+    },
+    "rnbqkb1r/pppppppp/5n2/8/3P4/5N2/PPP1PPPP/RNBQKB1R": {
+      "book_move": "e7e6",
+      "scraped_move": "g7g6",
+      "scraped_san": "g6",
+      "games": 53483,
+      "path": "1.d4 Nf6 Nf3"
+    },
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR": {
+      "book_move": "c1f4",
+      "scraped_move": "c2c4",
+      "scraped_san": "c4",
+      "games": 453682,
+      "path": "1.d4 Nf6"
+    },
+    "rnbqkb1r/pppppppp/8/8/3PnB2/8/PPP1PPPP/RN1QKBNR": {
+      "book_move": "d7d5",
+      "scraped_move": "c7c5",
+      "scraped_san": "c5",
+      "games": 3153,
+      "path": "1.d4 Nf6 Bg5 Ne4 Bf4"
+    },
+    "rnbqkbnr/pp1p1ppp/4p3/8/3NP3/8/PPP2PPP/RNBQKB1R": {
+      "book_move": "b8c6",
+      "scraped_move": "a7a6",
+      "scraped_san": "a6",
+      "games": 32988,
+      "path": "1.e4 c5 Nf3 e6 d4 cxd4 Nxd4"
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/2P5/8/PP1PPPPP/RNBQKBNR": {
+      "book_move": "b1c3",
+      "scraped_move": "g1f3",
+      "scraped_san": "Nf3",
+      "games": 10870,
+      "path": "c4 c5"
+    },
+    "rnbqkbnr/pp2pppp/2p5/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R": {
+      "book_move": "b2b3",
+      "scraped_move": "e2e3",
+      "scraped_san": "e3",
+      "games": 5481,
+      "path": "1.Nf3 d5 c4 c6"
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R": {
+      "book_move": "d5c4",
+      "scraped_move": "c7c6",
+      "scraped_san": "c6",
+      "games": 6361,
+      "path": "1.Nf3 d5 c4"
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR": {
+      "book_move": "e7e6",
+      "scraped_move": "c7c6",
+      "scraped_san": "c6",
+      "games": 101143,
+      "path": "1.d4 d5 c4"
+    },
+    "rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R": {
+      "book_move": "g8f6",
+      "scraped_move": "e5d4",
+      "scraped_san": "exd4",
+      "games": 4045,
+      "path": "1.e4 e5 Nf3 d6 d4"
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR": {
+      "book_move": "g8f6",
+      "scraped_move": "c7c5",
+      "scraped_san": "c5",
+      "games": 15657,
+      "path": "1.e4 e6 d4 d5 Nd2"
+    },
+    "rnbqkbnr/pppp1ppp/4p3/8/2P5/8/PP1PPPPP/RNBQKBNR": {
+      "book_move": "d2d4",
+      "scraped_move": "g1f3",
+      "scraped_san": "Nf3",
+      "games": 10665,
+      "path": "c4 e6"
+    },
+    "rnbqkbnr/pppp1ppp/4p3/8/2PP4/8/PP2PPPP/RNBQKBNR": {
+      "book_move": "d7d5",
+      "scraped_move": "g8f6",
+      "scraped_san": "Nf6",
+      "games": 9424,
+      "path": "d4 e6 c4"
+    },
+    "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR": {
+      "book_move": "e7e5",
+      "scraped_move": "g8f6",
+      "scraped_san": "Nf6",
+      "games": 55219,
+      "path": "c4"
+    },
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR": {
+      "book_move": "d7d5",
+      "scraped_move": "g8f6",
+      "scraped_san": "Nf6",
+      "games": 626798,
+      "path": "d4"
+    },
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR": {
+      "book_move": "e7e5",
+      "scraped_move": "c7c5",
+      "scraped_san": "c5",
+      "games": 601092,
+      "path": "e4"
+    },
+    "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R": {
+      "book_move": "d7d5",
+      "scraped_move": "g8f6",
+      "scraped_san": "Nf6",
+      "games": 135850,
+      "path": "Nf3"
+    }
+  },
+  "by_opening": {
+    "root": 1,
+    "e4": 8,
+    "1.e4": 166,
+    "Ruy": 19,
+    "Italian": 19,
+    "Scotch": 7,
+    "d4": 7,
+    "1.d4": 78,
+    "QGD": 40,
+    "Catalan": 23,
+    "Nimzo-Indian": 23,
+    "KID": 22,
+    "Grunfeld": 22,
+    "Benoni": 15,
+    "Slav": 25,
+    "London": 6,
+    "Dutch": 11,
+    "Nf3": 20,
+    "1.Nf3": 31,
+    "1.c4": 60,
+    "c4": 12,
+    "Semi-Slav": 22,
+    "Najdorf": 32,
+    "Pirc": 12,
+    "Scandinavian": 9,
+    "Alekhine": 7
+  }
+}

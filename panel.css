@@ -1,0 +1,1538 @@
+/* =============================================================
+   MAGNUS BOT v9.0 — "Titan IV" Panel Styles
+   Multi-mode menu system · Dark cyberpunk theme · Premium finish
+   ============================================================= */
+
+/* ─── CSS CUSTOM PROPERTIES ─── */
+:root {
+  --mb-bg:           #111827;
+  --mb-bg-raised:    #1f2937;
+  --mb-bg-surface:   rgba(255, 255, 255, .04);
+  --mb-border:       rgba(255, 255, 255, .08);
+  --mb-border-light: rgba(255, 255, 255, .04);
+  --mb-text:         #e5e7eb;
+  --mb-text-dim:     #9ca3af;
+  --mb-text-muted:   #6b7280;
+  --mb-text-faint:   #4b5563;
+  --mb-accent:       #fbbf24;
+  --mb-indigo:       #6366f1;
+  --mb-purple:       #a78bfa;
+  --mb-green:        #22c55e;
+  --mb-green-dark:   #16a34a;
+  --mb-red:          #ef4444;
+  --mb-red-dark:     #dc2626;
+  --mb-amber:        #f59e0b;
+  --mb-blue:         #60a5fa;
+
+  /* Mode category colors */
+  --mb-cat-bullet:   #ef4444;
+  --mb-cat-blitz:    #fbbf24;
+  --mb-cat-rapid:    #22c55e;
+  --mb-cat-daily:    #3b82f6;
+  --mb-cat-bots:     #a855f7;
+  --mb-cat-special:  #ec4899;
+
+  /* Sizing */
+  --mb-width:        300px;
+  --mb-radius:       12px;
+  --mb-radius-sm:    8px;
+  --mb-radius-xs:    6px;
+
+  /* Transitions */
+  --mb-ease:         cubic-bezier(.4, 0, .2, 1);
+  --mb-t-fast:       .15s;
+  --mb-t-med:        .3s;
+  --mb-t-slow:       .5s;
+}
+
+
+/* =============================================================
+   1.  PANEL CONTAINER
+   ============================================================= */
+#mb-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  width: var(--mb-width);
+  border-radius: var(--mb-radius);
+  overflow: hidden;
+  background: var(--mb-bg);
+  color: var(--mb-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, .65),
+    0 0 0 1px var(--mb-border),
+    inset 0 1px 0 rgba(255, 255, 255, .04);
+  user-select: none;
+  transition: width var(--mb-t-med) var(--mb-ease),
+              opacity var(--mb-t-fast) var(--mb-ease);
+}
+
+#mb-panel.dragging {
+  opacity: .85;
+}
+
+
+/* =============================================================
+   2.  HEADER (draggable)
+   ============================================================= */
+#mb-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #4a1942 50%, #7c2d12 100%);
+  background-size: 200% 200%;
+  animation: mb-header-shimmer 8s ease infinite;
+  cursor: grab;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .3px;
+  position: relative;
+  overflow: hidden;
+}
+
+#mb-head::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .06), transparent);
+  animation: mb-head-shine 6s ease-in-out infinite;
+}
+
+@keyframes mb-header-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes mb-head-shine {
+  0%   { left: -100%; }
+  40%  { left: 150%; }
+  100% { left: 150%; }
+}
+
+#mb-head:active {
+  cursor: grabbing;
+}
+
+
+/* =============================================================
+   3.  ENGINE INFO (below header)
+   ============================================================= */
+#mb-engine-info {
+  padding: 3px 14px 0;
+  font-size: 9px;
+  color: var(--mb-indigo);
+  letter-spacing: .3px;
+  background: rgba(99, 102, 241, .06);
+  border-bottom: 1px solid var(--mb-border-light);
+}
+
+
+/* =============================================================
+   4.  MODE INDICATOR (shown during active game)
+   ============================================================= */
+#mb-mode-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, .03);
+  border-bottom: 1px solid var(--mb-border-light);
+  color: var(--mb-text-dim);
+  transition: all var(--mb-t-med) var(--mb-ease);
+}
+
+#mb-mode-indicator .mode-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mb-green);
+  box-shadow: 0 0 6px rgba(34, 197, 94, .6);
+  animation: mb-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes mb-dot-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(34, 197, 94, .6); }
+  50%      { opacity: .5; box-shadow: 0 0 12px rgba(34, 197, 94, .3); }
+}
+
+#mb-mode-indicator .mode-name {
+  color: var(--mb-text);
+}
+
+#mb-mode-indicator .mode-change-btn {
+  margin-left: auto;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: var(--mb-text-muted);
+  font-size: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--mb-t-fast);
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+
+#mb-mode-indicator .mode-change-btn:hover {
+  color: var(--mb-text);
+  border-color: rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .05);
+}
+
+
+/* =============================================================
+   5.  MODE SELECTION SCREEN
+   ============================================================= */
+#mb-mode-select {
+  padding: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .12) transparent;
+  transition: opacity var(--mb-t-med) var(--mb-ease),
+              transform var(--mb-t-med) var(--mb-ease);
+}
+
+#mb-mode-select::-webkit-scrollbar {
+  width: 4px;
+}
+
+#mb-mode-select::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#mb-mode-select::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .12);
+  border-radius: 2px;
+}
+
+/* Title */
+.mode-select-title {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--mb-text-dim);
+  margin-bottom: 10px;
+  padding: 4px 0;
+  position: relative;
+}
+
+.mode-select-title::before,
+.mode-select-title::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mb-text-muted));
+}
+
+.mode-select-title::before { left: 14px; }
+.mode-select-title::after  { right: 14px; background: linear-gradient(90deg, var(--mb-text-muted), transparent); }
+
+
+/* ─── MODE CATEGORY ─── */
+.mode-category {
+  margin-bottom: 6px;
+  border-radius: var(--mb-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--mb-border);
+  background: var(--mb-bg-surface);
+  transition: border-color var(--mb-t-med) var(--mb-ease);
+}
+
+.mode-category:hover {
+  border-color: rgba(255, 255, 255, .12);
+}
+
+/* Category header (collapsible trigger) */
+.mode-category-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  transition: background var(--mb-t-fast);
+  position: relative;
+}
+
+.mode-category-header:hover {
+  background: rgba(255, 255, 255, .04);
+}
+
+/* Category color indicators */
+.mode-category.cat-bullet  .mode-category-header { color: var(--mb-cat-bullet);  border-left: 3px solid var(--mb-cat-bullet); }
+.mode-category.cat-blitz   .mode-category-header { color: var(--mb-cat-blitz);   border-left: 3px solid var(--mb-cat-blitz); }
+.mode-category.cat-rapid   .mode-category-header { color: var(--mb-cat-rapid);   border-left: 3px solid var(--mb-cat-rapid); }
+.mode-category.cat-daily   .mode-category-header { color: var(--mb-cat-daily);   border-left: 3px solid var(--mb-cat-daily); }
+.mode-category.cat-bots    .mode-category-header { color: var(--mb-cat-bots);    border-left: 3px solid var(--mb-cat-bots); }
+.mode-category.cat-special .mode-category-header { color: var(--mb-cat-special); border-left: 3px solid var(--mb-cat-special); }
+
+/* Chevron indicator */
+.mode-category-header .chevron {
+  margin-left: auto;
+  font-size: 8px;
+  transition: transform var(--mb-t-med) var(--mb-ease);
+  opacity: .5;
+}
+
+.mode-category.collapsed .mode-category-header .chevron {
+  transform: rotate(-90deg);
+}
+
+/* Category body (grid of mode buttons) */
+.mode-category-body {
+  padding: 4px 6px 6px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  max-height: 300px;
+  overflow: hidden;
+  transition: max-height var(--mb-t-med) var(--mb-ease),
+              padding var(--mb-t-med) var(--mb-ease),
+              opacity var(--mb-t-med) var(--mb-ease);
+}
+
+.mode-category.collapsed .mode-category-body {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+
+
+/* ─── MODE BUTTON ─── */
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: var(--mb-radius-xs);
+  border: 1px solid rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .02);
+  cursor: pointer;
+  transition: all var(--mb-t-fast) var(--mb-ease);
+  position: relative;
+  overflow: hidden;
+  min-height: 48px;
+  /* Touch target: at least 44px */
+  min-width: 44px;
+}
+
+.mode-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--mb-t-fast);
+}
+
+.mode-btn:hover {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .15);
+  transform: translateY(-1px);
+}
+
+.mode-btn:active {
+  transform: scale(.96);
+}
+
+/* Mode button icon */
+.mode-btn .mode-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Mode button name */
+.mode-btn .mode-name {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mb-text);
+  line-height: 1.1;
+}
+
+/* Mode button description */
+.mode-btn .mode-desc {
+  font-size: 7px;
+  color: var(--mb-text-muted);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Category-specific button hover colors */
+.cat-bullet  .mode-btn:hover { border-color: rgba(239, 68, 68, .4);  box-shadow: 0 0 12px rgba(239, 68, 68, .15); }
+.cat-blitz   .mode-btn:hover { border-color: rgba(251, 191, 36, .4); box-shadow: 0 0 12px rgba(251, 191, 36, .15); }
+.cat-rapid   .mode-btn:hover { border-color: rgba(34, 197, 94, .4);  box-shadow: 0 0 12px rgba(34, 197, 94, .15); }
+.cat-daily   .mode-btn:hover { border-color: rgba(59, 130, 246, .4); box-shadow: 0 0 12px rgba(59, 130, 246, .15); }
+.cat-bots    .mode-btn:hover { border-color: rgba(168, 85, 247, .4); box-shadow: 0 0 12px rgba(168, 85, 247, .15); }
+.cat-special .mode-btn:hover { border-color: rgba(236, 72, 153, .4); box-shadow: 0 0 12px rgba(236, 72, 153, .15); }
+
+/* ─── Selected / Active mode button ─── */
+.mode-btn.selected {
+  border-color: rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .08);
+}
+
+.cat-bullet  .mode-btn.selected { border-color: var(--mb-cat-bullet);  background: rgba(239, 68, 68, .12);  box-shadow: 0 0 16px rgba(239, 68, 68, .25),  inset 0 0 12px rgba(239, 68, 68, .08); }
+.cat-blitz   .mode-btn.selected { border-color: var(--mb-cat-blitz);   background: rgba(251, 191, 36, .12); box-shadow: 0 0 16px rgba(251, 191, 36, .25), inset 0 0 12px rgba(251, 191, 36, .08); }
+.cat-rapid   .mode-btn.selected { border-color: var(--mb-cat-rapid);   background: rgba(34, 197, 94, .12);  box-shadow: 0 0 16px rgba(34, 197, 94, .25),  inset 0 0 12px rgba(34, 197, 94, .08); }
+.cat-daily   .mode-btn.selected { border-color: var(--mb-cat-daily);   background: rgba(59, 130, 246, .12); box-shadow: 0 0 16px rgba(59, 130, 246, .25), inset 0 0 12px rgba(59, 130, 246, .08); }
+.cat-bots    .mode-btn.selected { border-color: var(--mb-cat-bots);    background: rgba(168, 85, 247, .12); box-shadow: 0 0 16px rgba(168, 85, 247, .25), inset 0 0 12px rgba(168, 85, 247, .08); }
+.cat-special .mode-btn.selected { border-color: var(--mb-cat-special); background: rgba(236, 72, 153, .12); box-shadow: 0 0 16px rgba(236, 72, 153, .25), inset 0 0 12px rgba(236, 72, 153, .08); }
+
+/* Glow animation on selected */
+.mode-btn.selected {
+  animation: mb-mode-glow 2s ease-in-out infinite;
+}
+
+@keyframes mb-mode-glow {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.15); }
+}
+
+/* Full-width mode button (for odd counts) */
+.mode-btn.full-width {
+  grid-column: 1 / -1;
+}
+
+
+/* =============================================================
+   6.  SETTINGS TOGGLE BUTTON (in mode select footer)
+   ============================================================= */
+.mode-settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 0;
+  margin-top: 4px;
+  border: 1px dashed rgba(255, 255, 255, .1);
+  border-radius: var(--mb-radius-sm);
+  background: transparent;
+  color: var(--mb-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: all var(--mb-t-fast);
+}
+
+.mode-settings-toggle:hover {
+  color: var(--mb-text-dim);
+  border-color: rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .03);
+}
+
+.mode-settings-toggle .settings-icon {
+  font-size: 12px;
+  transition: transform var(--mb-t-med) var(--mb-ease);
+}
+
+.mode-settings-toggle:hover .settings-icon {
+  transform: rotate(45deg);
+}
+
+
+/* =============================================================
+   7.  SETTINGS DRAWER
+   ============================================================= */
+#mb-settings-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--mb-t-slow) var(--mb-ease),
+              padding var(--mb-t-slow) var(--mb-ease);
+  background: rgba(0, 0, 0, .2);
+  border-top: 1px solid transparent;
+}
+
+#mb-settings-drawer.open {
+  max-height: 600px;
+  padding: 10px;
+  border-top-color: var(--mb-border);
+}
+
+/* Drawer section titles */
+.settings-section-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--mb-text-muted);
+  margin: 8px 0 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+
+.settings-section-title:first-child {
+  margin-top: 0;
+}
+
+/* Generic setting row */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 10px;
+  color: var(--mb-text-dim);
+}
+
+.setting-row .setting-label {
+  font-weight: 500;
+}
+
+.setting-row .setting-value {
+  font-weight: 700;
+  color: var(--mb-text);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Slider in settings */
+.setting-slider {
+  flex: 1;
+  margin: 0 8px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #374151;
+  border-radius: 2px;
+  outline: none;
+}
+
+.setting-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mb-indigo);
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(99, 102, 241, .4);
+  transition: box-shadow var(--mb-t-fast);
+}
+
+.setting-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 10px rgba(99, 102, 241, .6);
+}
+
+.setting-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mb-indigo);
+  border: none;
+  cursor: pointer;
+}
+
+/* Rating simulation selector */
+.setting-select {
+  background: var(--mb-bg-raised);
+  color: var(--mb-text);
+  border: 1px solid var(--mb-border);
+  border-radius: 4px;
+  font-size: 10px;
+  padding: 3px 6px;
+  cursor: pointer;
+  outline: none;
+}
+
+.setting-select:focus {
+  border-color: var(--mb-indigo);
+}
+
+/* Generic toggle (reusable) */
+.setting-toggle {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #374151;
+  position: relative;
+  transition: background var(--mb-t-fast);
+  flex-shrink: 0;
+}
+
+.setting-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--mb-t-fast);
+}
+
+.setting-toggle.on {
+  background: var(--mb-indigo);
+}
+
+.setting-toggle.on::after {
+  transform: translateX(16px);
+}
+
+
+/* =============================================================
+   8.  SCREEN TRANSITIONS  (mode-select ↔ active-game)
+   ============================================================= */
+#mb-mode-select,
+#mb-active-game {
+  transition: opacity var(--mb-t-med) var(--mb-ease),
+              transform var(--mb-t-med) var(--mb-ease);
+}
+
+/* Hidden states */
+#mb-mode-select.hidden {
+  display: none;
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+#mb-active-game.hidden {
+  display: none;
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+/* Slide-in animations */
+@keyframes mb-slide-in-left {
+  from { opacity: 0; transform: translateX(-15px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes mb-slide-in-right {
+  from { opacity: 0; transform: translateX(15px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+#mb-mode-select.slide-in {
+  animation: mb-slide-in-left var(--mb-t-med) var(--mb-ease) forwards;
+}
+
+#mb-active-game.slide-in {
+  animation: mb-slide-in-right var(--mb-t-med) var(--mb-ease) forwards;
+}
+
+
+/* =============================================================
+   9.  BODY (active game panel content)
+   ============================================================= */
+#mb-body {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Compact variant (when many elements shown) */
+#mb-body.compact {
+  padding: 8px 12px;
+  gap: 4px;
+}
+
+
+/* =============================================================
+   10. STATUS LINE
+   ============================================================= */
+#mb-status {
+  font-size: 11px;
+  color: var(--mb-text-dim);
+  min-height: 16px;
+}
+
+
+/* =============================================================
+   11. CLOCK ROW (both clocks)
+   ============================================================= */
+#mb-clock-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--mb-text-dim);
+}
+
+#mb-clock-val {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--mb-accent);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--mb-t-fast), text-shadow var(--mb-t-fast);
+}
+
+#mb-clock-val.active {
+  text-shadow:
+    0 0 8px rgba(251, 191, 36, .7),
+    0 0 16px rgba(251, 191, 36, .35);
+}
+
+#mb-clock-val.low-time {
+  color: var(--mb-red);
+  animation: mb-clock-danger 1s ease-in-out infinite;
+}
+
+@keyframes mb-clock-danger {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .6; }
+}
+
+#mb-opp-clock-val {
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--mb-text-dim);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--mb-t-fast), text-shadow var(--mb-t-fast);
+}
+
+#mb-opp-clock-val.active {
+  color: var(--mb-text);
+  text-shadow:
+    0 0 8px rgba(229, 231, 235, .5),
+    0 0 14px rgba(229, 231, 235, .25);
+}
+
+#mb-movetime-val {
+  font-size: 10px;
+  color: var(--mb-text-muted);
+}
+
+
+/* =============================================================
+   12. PHASE INDICATOR
+   ============================================================= */
+#mb-phase {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  min-height: 12px;
+}
+
+#mb-phase.opening       { color: var(--mb-blue); }
+#mb-phase.middlegame    { color: var(--mb-text); }
+#mb-phase.endgame       { color: var(--mb-accent); }
+#mb-phase.late_endgame  { color: var(--mb-red); }
+
+
+/* =============================================================
+   13. MOVE BOX
+   ============================================================= */
+#mb-movebox {
+  background: var(--mb-bg-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-sm);
+  padding: 10px;
+  text-align: center;
+  position: relative;
+  transition: border-color var(--mb-t-fast);
+}
+
+#mb-movebox.new-move {
+  animation: mb-movebox-flash .4s ease;
+}
+
+@keyframes mb-movebox-flash {
+  0%   { border-color: var(--mb-accent); box-shadow: 0 0 12px rgba(251, 191, 36, .2); }
+  100% { border-color: var(--mb-border); box-shadow: none; }
+}
+
+#mb-bestmove {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--mb-accent);
+  min-height: 34px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px rgba(251, 191, 36, .15);
+}
+
+#mb-eval {
+  font-size: 12px;
+  color: var(--mb-text-dim);
+  margin-top: 2px;
+}
+
+
+/* =============================================================
+   14. WDL TEXT (Win/Draw/Loss percentages)
+   ============================================================= */
+#mb-wdl {
+  font-size: 10px;
+  color: var(--mb-text-muted);
+  margin-top: 1px;
+  min-height: 13px;
+}
+
+#mb-wdl .wdl-w { color: var(--mb-green); }
+#mb-wdl .wdl-d { color: var(--mb-text-dim); }
+#mb-wdl .wdl-l { color: var(--mb-red); }
+
+
+/* =============================================================
+   15. WDL BAR (visual probability bar)
+   ============================================================= */
+#mb-wdl-bar {
+  display: flex;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+  background: var(--mb-bg-raised);
+}
+
+#mb-wdl-bar span {
+  height: 100%;
+  transition: width var(--mb-t-med) var(--mb-ease);
+}
+
+#mb-wdl-bar .wdl-bar-w {
+  background: linear-gradient(90deg, var(--mb-green), var(--mb-green-dark));
+  border-radius: 2px 0 0 2px;
+}
+
+#mb-wdl-bar .wdl-bar-d {
+  background: var(--mb-text-muted);
+}
+
+#mb-wdl-bar .wdl-bar-l {
+  background: linear-gradient(90deg, var(--mb-red-dark), var(--mb-red));
+  border-radius: 0 2px 2px 0;
+}
+
+
+/* =============================================================
+   16. MOVE SOURCE
+   ============================================================= */
+#mb-source {
+  font-size: 9px;
+  color: var(--mb-indigo);
+  margin-top: 2px;
+  min-height: 12px;
+}
+
+
+/* =============================================================
+   17. STABILITY INDICATOR
+   ============================================================= */
+#mb-stability {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  min-height: 12px;
+  margin-top: 2px;
+}
+
+#mb-stability.stable {
+  color: var(--mb-green);
+}
+
+#mb-stability.unstable {
+  color: var(--mb-amber);
+  animation: mb-pulse-stability 1.2s ease-in-out infinite;
+}
+
+@keyframes mb-pulse-stability {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .4; }
+}
+
+
+/* =============================================================
+   18. RUN / STOP BUTTON
+   ============================================================= */
+#mb-run {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: var(--mb-radius-sm);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: filter var(--mb-t-fast),
+              transform .08s,
+              box-shadow var(--mb-t-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+#mb-run::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--mb-t-fast);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, .15) 0%,
+    transparent 50%
+  );
+}
+
+#mb-run:hover::before {
+  opacity: 1;
+}
+
+#mb-run:active {
+  transform: scale(.97);
+}
+
+#mb-run.ready {
+  background: linear-gradient(135deg, var(--mb-green), var(--mb-green-dark));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, .25);
+}
+
+#mb-run.ready:hover {
+  box-shadow: 0 4px 20px rgba(34, 197, 94, .4);
+}
+
+#mb-run.running {
+  background: linear-gradient(135deg, var(--mb-red), var(--mb-red-dark));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, .25);
+}
+
+#mb-run.running:hover {
+  box-shadow: 0 4px 20px rgba(239, 68, 68, .4);
+}
+
+#mb-run.waiting {
+  background: #374151;
+  color: var(--mb-text-muted);
+  cursor: default;
+  box-shadow: none;
+}
+
+#mb-run.gameover {
+  background: linear-gradient(135deg, var(--mb-indigo), #8b5cf6);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, .25);
+}
+
+
+/* =============================================================
+   19. GAME RESULT DISPLAY
+   ============================================================= */
+#mb-result {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 0;
+  min-height: 20px;
+}
+
+#mb-result.win  { color: var(--mb-green); text-shadow: 0 0 12px rgba(34, 197, 94, .3); }
+#mb-result.loss { color: var(--mb-red);   text-shadow: 0 0 12px rgba(239, 68, 68, .3); }
+#mb-result.draw { color: var(--mb-text-dim); }
+
+
+/* =============================================================
+   20. STATS BOX
+   ============================================================= */
+#mb-stats {
+  background: var(--mb-bg-surface);
+  border-radius: var(--mb-radius-sm);
+  padding: 8px 10px;
+  font-size: 10px;
+  color: var(--mb-text-dim);
+}
+
+#mb-stats .stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 0;
+}
+
+#mb-stats .val  { color: var(--mb-text); font-weight: 600; }
+#mb-stats .win  { color: var(--mb-green); }
+#mb-stats .loss { color: var(--mb-red); }
+#mb-stats .draw { color: var(--mb-text-dim); }
+
+
+/* =============================================================
+   21. BRAIN STATUS
+   ============================================================= */
+#mb-brain {
+  font-size: 9px;
+  color: var(--mb-purple);
+  margin-top: 2px;
+  min-height: 12px;
+}
+
+
+/* =============================================================
+   22. BOARD ARROW OVERLAY
+   ============================================================= */
+.mb-arrow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 200;
+  opacity: .8;
+}
+
+
+/* =============================================================
+   23. FOOTER
+   ============================================================= */
+#mb-footer {
+  font-size: 8px;
+  color: var(--mb-text-faint);
+  text-align: center;
+  padding: 0 0 8px;
+}
+
+
+/* =============================================================
+   24. DEBUG LOG
+   ============================================================= */
+#mb-debug {
+  font-size: 9px;
+  color: var(--mb-text-muted);
+  max-height: 40px;
+  overflow-y: auto;
+  word-break: break-all;
+  margin-top: 2px;
+}
+
+
+/* =============================================================
+   25. RESET BUTTON
+   ============================================================= */
+/* ─── BOTTOM ACTION BUTTONS (restart + reset) ─── */
+#mb-bottom-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+#mb-bottom-actions button {
+  flex: 1;
+  background: none;
+  border: 1px solid #374151;
+  color: var(--mb-text-muted);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+  letter-spacing: .2px;
+}
+
+#mb-restart-btn:hover {
+  color: #60a5fa;
+  border-color: #60a5fa;
+  background: rgba(96, 165, 250, .08);
+}
+
+#mb-reset-btn:hover {
+  color: var(--mb-red);
+  border-color: var(--mb-red);
+  background: rgba(239, 68, 68, .08);
+}
+
+
+/* =============================================================
+   26. HUMANIZER SECTION
+   ============================================================= */
+#mb-humanizer-section {
+  background: var(--mb-bg-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 4px;
+}
+
+#mb-humanizer-toggle {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: var(--mb-green);
+  position: relative;
+  transition: background var(--mb-t-fast);
+}
+
+#mb-humanizer-status {
+  font-size: 9px;
+  color: var(--mb-text-muted);
+  margin-top: 4px;
+}
+
+
+/* =============================================================
+   27. DRUNK MAGNUS SECTION
+   ============================================================= */
+#mb-drunk-section {
+  background: var(--mb-bg-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-sm);
+  padding: 8px 10px;
+  transition: opacity var(--mb-t-med);
+}
+
+.drunk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drunk-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mb-amber);
+  letter-spacing: .3px;
+}
+
+#mb-drunk-toggle {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #374151;
+  position: relative;
+  transition: background var(--mb-t-fast);
+}
+
+#mb-drunk-toggle.on {
+  background: var(--mb-amber);
+}
+
+#mb-drunk-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--mb-t-fast);
+}
+
+#mb-drunk-toggle.on::after {
+  transform: translateX(16px);
+}
+
+#mb-drunk-controls {
+  margin-top: 8px;
+}
+
+.drunk-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: var(--mb-text-dim);
+}
+
+.drunk-slider-row input[type="range"] {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #374151;
+  border-radius: 2px;
+  outline: none;
+}
+
+.drunk-slider-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mb-amber);
+  cursor: pointer;
+  box-shadow: 0 0 4px rgba(245, 158, 11, .4);
+}
+
+.drunk-slider-row input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mb-amber);
+  border: none;
+  cursor: pointer;
+}
+
+#mb-drunk-prob-val {
+  font-weight: 700;
+  color: var(--mb-amber);
+  min-width: 28px;
+  text-align: right;
+}
+
+#mb-drunk-status {
+  font-size: 9px;
+  color: var(--mb-amber);
+  margin-top: 4px;
+  min-height: 12px;
+}
+
+
+/* =============================================================
+   28. LOCKED CONTROLS (during match)
+   ============================================================= */
+#mb-drunk-section.locked {
+  opacity: 0.4;
+  pointer-events: none;
+  position: relative;
+}
+
+#mb-drunk-section.locked::after {
+  content: '🔒';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+#mb-humanizer-section.locked {
+  opacity: 0.4;
+  pointer-events: none;
+  position: relative;
+}
+
+/* ─── Auto-Play Section ─── */
+#mb-autoplay-section {
+  background: var(--mb-bg-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  transition: opacity var(--mb-t-med);
+}
+
+#mb-autoplay-section.locked {
+  opacity: 0.4;
+  pointer-events: none;
+  position: relative;
+}
+
+#mb-autoplay-section.locked::after {
+  content: '🔒';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+#mb-autoplay-status {
+  font-size: 9px;
+  color: var(--mb-text-muted);
+  margin-top: 4px;
+}
+
+
+/* =============================================================
+   29. ENGINE TUNING SLIDERS (Settings drawer)
+   ============================================================= */
+.engine-tuning-group {
+  background: var(--mb-bg-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-xs);
+  padding: 6px 8px;
+  margin-top: 4px;
+}
+
+.tuning-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: var(--mb-text-dim);
+  padding: 2px 0;
+}
+
+.tuning-row label {
+  min-width: 50px;
+  font-weight: 500;
+}
+
+.tuning-row input[type="range"] {
+  flex: 1;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #374151;
+  border-radius: 2px;
+  outline: none;
+}
+
+.tuning-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mb-indigo);
+  cursor: pointer;
+}
+
+.tuning-row input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mb-indigo);
+  border: none;
+  cursor: pointer;
+}
+
+.tuning-row .tuning-val {
+  min-width: 28px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--mb-text);
+  font-size: 9px;
+}
+
+
+/* =============================================================
+   30. RATING SIMULATION SELECTOR
+   ============================================================= */
+.rating-sim-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.rating-chip {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: transparent;
+  color: var(--mb-text-muted);
+  cursor: pointer;
+  transition: all var(--mb-t-fast);
+}
+
+.rating-chip:hover {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .15);
+  color: var(--mb-text-dim);
+}
+
+.rating-chip.active {
+  background: rgba(99, 102, 241, .15);
+  border-color: var(--mb-indigo);
+  color: var(--mb-indigo);
+  box-shadow: 0 0 8px rgba(99, 102, 241, .2);
+}
+
+
+/* =============================================================
+   31. KEYFRAME ANIMATIONS
+   ============================================================= */
+@keyframes mb-flash {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .5; }
+}
+
+@keyframes mb-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .7; }
+}
+
+@keyframes mb-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mb-scale-in {
+  from { opacity: 0; transform: scale(.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Entrance animation for the whole panel */
+@keyframes mb-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#mb-panel {
+  animation: mb-panel-enter var(--mb-t-med) var(--mb-ease);
+}
+
+/* Staggered entrance for mode categories */
+.mode-category:nth-child(1) { animation: mb-fade-in .3s ease .05s both; }
+.mode-category:nth-child(2) { animation: mb-fade-in .3s ease .1s  both; }
+.mode-category:nth-child(3) { animation: mb-fade-in .3s ease .15s both; }
+.mode-category:nth-child(4) { animation: mb-fade-in .3s ease .2s  both; }
+.mode-category:nth-child(5) { animation: mb-fade-in .3s ease .25s both; }
+.mode-category:nth-child(6) { animation: mb-fade-in .3s ease .3s  both; }
+
+
+/* =============================================================
+   32. RESPONSIVE / TOUCH ADJUSTMENTS
+   ============================================================= */
+
+/* Larger touch targets on touch devices */
+@media (pointer: coarse) {
+  .mode-btn {
+    min-height: 54px;
+    padding: 10px 4px;
+  }
+
+  .mode-category-header {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .mode-settings-toggle {
+    padding: 12px 0;
+    font-size: 11px;
+  }
+
+  #mb-run {
+    padding: 14px 0;
+    font-size: 16px;
+  }
+
+  .setting-toggle {
+    width: 42px;
+    height: 24px;
+  }
+
+  .setting-toggle::after {
+    width: 20px;
+    height: 20px;
+  }
+
+  .setting-toggle.on::after {
+    transform: translateX(18px);
+  }
+
+  .rating-chip {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+}
+
+/* Small screens (panel may need to be full-width) */
+@media (max-width: 400px) {
+  #mb-panel {
+    width: calc(100vw - 16px);
+    right: 8px;
+    top: 8px;
+    border-radius: 8px;
+  }
+
+  .mode-category-body {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Very small height — reduce mode-select scroll area */
+@media (max-height: 600px) {
+  #mb-mode-select {
+    max-height: 300px;
+  }
+}
+
+
+/* =============================================================
+   33. UTILITY CLASSES
+   ============================================================= */
+.mb-hidden   { display: none !important; }
+.mb-fade-out { opacity: 0; pointer-events: none; transition: opacity var(--mb-t-med); }
+.mb-fade-in  { opacity: 1; transition: opacity var(--mb-t-med); }
+.mb-no-anim  { animation: none !important; transition: none !important; }
+
+/* Tooltip (generic) */
+[data-mb-tooltip] {
+  position: relative;
+}
+
+[data-mb-tooltip]::before {
+  content: attr(data-mb-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) scale(.9);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #000;
+  color: #fff;
+  font-size: 9px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--mb-t-fast), transform var(--mb-t-fast);
+  z-index: 10;
+}
+
+[data-mb-tooltip]:hover::before {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Divider */
+.mb-divider {
+  height: 1px;
+  background: var(--mb-border);
+  margin: 6px 0;
+}
+
+
+/* =============================================================
+   34. SCROLLBAR (panel-wide)
+   ============================================================= */
+#mb-panel ::-webkit-scrollbar {
+  width: 4px;
+}
+
+#mb-panel ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#mb-panel ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .1);
+  border-radius: 2px;
+}
+
+#mb-panel ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, .2);
+}

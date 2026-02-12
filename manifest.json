@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "name": "Magnus Bot v9.1 — Titan IV",
+  "version": "9.1.0",
+  "description": "SF18 NNUE chess bot for chess.com — seamless game chaining, auto-play/rematch, opening book (1713 GM positions), Syzygy tablebase, Irwin-aware humanizer, pondering, WDL display, Drunk Magnus",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "magnus-bot@chess-assistant",
+      "strict_min_version": "91.0"
+    }
+  },
+  "permissions": ["activeTab", "https://tablebase.lichess.ovh/*"],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*"],
+      "css": ["panel.css"],
+      "js": ["opening-book.js", "endgame.js", "tablebase.js", "mode-profiles.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    "stockfish-wrapper.js",
+    "stockfish-18-lite-single.js",
+    "stockfish-18-lite-single.wasm",
+    "stockfish-18-asm.js",
+    "stockfish-10-legacy.js"
+  ]
+}
